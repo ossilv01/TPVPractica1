@@ -85,12 +85,7 @@ private:
 	// TODO: añadir atributos para los objetos del juego
 	std::list<SceneObject*> sceneObjects; //Lista polimorifca unica
 	Bow* bow = nullptr; // puntero a arco
-	//std::vector<Arrow*> arrows; //Vector dinamico flechas
-	////Globos
-	//std::vector<Balloon*> balloons; //Vector dinamico de globos
 	std::mt19937 randomGenerator;	//motor aletaorio
-	//float spawnTimer = 0.0f;	//Cronometro tiempo para globos
-	//static constexpr float SPAWN_COOLDOWN = 0.5f; //Frecuencia de generacion
 	
 	//Atributos de lectura de archivo
 	int initialArrows = 8;
@@ -159,7 +154,7 @@ public:
 		 if (numFlechasActivas > 0) numFlechasActivas--;
 	 }
 
-	 //Devuelve angulo aleatorio (para butterfly)
+	 //Devuelve angulo aleatorio (para butterfly). Implementacion en el .cpp
 	 float getRandomAngle();
 
 	 //Metodo para Balloon y Butterfly, se encarga de sumar o restar puntos

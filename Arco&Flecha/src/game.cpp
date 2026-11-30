@@ -172,6 +172,18 @@ Game::Game()
 	init();
 }
 
+
+void Game::clearScene() {
+	//Limpieza e incializacion
+	for (SceneObject* obj : sceneObjects) {
+		delete obj;
+	}
+	sceneObjects.clear();
+	bow = nullptr;
+	numFlechasActivas = 0;
+}
+
+
 void Game::clean() {
 	
 	//Adaptado a la lista polimorfica
@@ -194,6 +206,8 @@ Game::~Game()
 	// TODO: liberar la memoria reservada por la clase
 	clean();
 }
+
+
 
 void
 Game::render() const
@@ -512,16 +526,6 @@ Game::init() {
 
  float Game::getRandomAngle() {
 	return uniform_real_distribution<float>(ANGLE_MIN, ANGLE_MAX * 3.14159f)(randomGenerator);
- }
-
- void Game::clearScene() {
-	 //Limpieza e incializacion
-	 for (SceneObject* obj : sceneObjects) {
-		 delete obj;
-	 }
-	 sceneObjects.clear();
-	 bow = nullptr;
-	 numFlechasActivas = 0;
  }
 
  SceneObject* Game::loadObject(char tipo, istream& in) {
